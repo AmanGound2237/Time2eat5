@@ -1,0 +1,65 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+  phoneNumber: String
+}
+
+type Restaurant @table {
+  name: String!
+  address: String!
+  cuisine: String!
+  openingHours: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  website: String
+  description: String
+  averageRating: Float
+}
+
+type MenuCategory @table {
+  name: String!
+  order: Int!
+  description: String
+  restaurant: Restaurant
+}
+
+type MenuItem @table {
+  name: String!
+  price: Float!
+  createdAt: Timestamp!
+  description: String
+  imageUrl: String
+  isAvailable: Boolean
+  menuCategory: MenuCategory
+}
+
+type Order @table {
+  orderDate: Timestamp!
+  totalAmount: Float!
+  status: String!
+  specialInstructions: String
+  deliveryAddress: String
+  pickupTime: Timestamp
+  user: User
+  restaurant: Restaurant
+}
+
+type OrderItem @table {
+  quantity: Int!
+  priceAtTimeOfOrder: Float!
+  notes: String
+  order: Order
+  menuItem: MenuItem
+}
+
+type Reservation @table {
+  reservationDate: Date!
+  reservationTime: String!
+  numberOfGuests: Int!
+  status: String!
+  specialRequests: String
+  user: User
+  restaurant: Restaurant
+}
